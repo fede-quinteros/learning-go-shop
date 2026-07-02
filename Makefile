@@ -6,6 +6,7 @@ help:
 	@echo "  run            Run the application"
 	@echo "  dev            Run the application in development mode"
 	@echo "  lint           Run golangci-lint"
+	@echo "  format         Format the code and rearrange imports"
 	@echo "  migrate-up     Run database migrations up"
 	@echo "  migrate-down   Run database migrations down"
 
@@ -18,8 +19,12 @@ run:
 dev:
 	go run ./cmd/api
 
-lint:
+lint: format
 	golangci-lint run ./...
+
+format:
+	@gofmt -s -w .
+	@goimports -w .
 
 migrate-up:
 	migrate -path db/migrations -database "postgres://postgres:password@localhost:5432/ecommerce-shop?sslmode=disable" up
