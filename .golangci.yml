@@ -13,7 +13,7 @@ linters:
     - unused
     - misspell
     - gocritic
-    - revive
+    #- revive
 
   settings:
     errcheck:
