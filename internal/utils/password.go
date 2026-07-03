@@ -8,8 +8,8 @@ func HashPassword(password string) (string, error) {
 	return string(bytes), err
 }
 
-// CheckPasswordHash checks if the provided password matches the hashed password.
-func CheckPasswordHash(password, hash string) bool {
+// CheckPassword checks if the provided password matches the hashed password.
+func CheckPassword(password, hash string) bool {
 	err := bcrypt.CompareHashAndPassword([]byte(hash), []byte(password))
 	return err == nil
 }
