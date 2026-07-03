@@ -9,7 +9,7 @@ import (
 
 func (s *Server) GetUserProfile(ctx *gin.Context) {
 	// Get the user ID from the context (assuming you have a middleware that sets it)
-	userID := ctx.GetUint("user_id")
+	userID := ctx.GetUint("userID")
 	userService := services.NewUserService(s.db)
 
 	profile, err := userService.GetProfile(userID)
@@ -27,7 +27,7 @@ func (s *Server) UpdateUserProfile(ctx *gin.Context) {
 		utils.BadRequestResponse(ctx, "Invalid request", err)
 		return
 	}
-	userID := ctx.GetUint("user_id")
+	userID := ctx.GetUint("userID")
 
 	userService := services.NewUserService(s.db)
 
