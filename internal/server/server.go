@@ -34,7 +34,7 @@ func (s *Server) SetupRoutes() *gin.Engine {
 	// Add routes
 	router.GET("/health", s.healthCheckHandler)
 
-	api := router.Group("/api")
+	api := router.Group("/api/v1")
 	{
 		auth := api.Group("/auth")
 		{ //nolint:gocritic	// Add authentication routes
