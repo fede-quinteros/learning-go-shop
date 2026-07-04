@@ -17,7 +17,7 @@ func NewProductService(db *gorm.DB) *ProductService {
 	}
 }
 
-func (s *ProductService) CreateCategory(req dto.CreateCategoryRequest) (*dto.CategoryResponse, error) {
+func (s *ProductService) CreateCategory(req *dto.CreateCategoryRequest) (*dto.CategoryResponse, error) {
 	category := models.Category{
 		Name:        req.Name,
 		Description: req.Description,
@@ -54,7 +54,7 @@ func (s *ProductService) GetCategories() ([]dto.CategoryResponse, error) {
 	return response, nil
 }
 
-func (s *ProductService) UpdateCategory(id uint, req dto.UpdateCategoryRequest) (*dto.CategoryResponse, error) {
+func (s *ProductService) UpdateCategory(id uint, req *dto.UpdateCategoryRequest) (*dto.CategoryResponse, error) {
 	var category models.Category
 	if err := s.db.First(&category, id).Error; err != nil {
 		return nil, err
@@ -85,7 +85,7 @@ func (s *ProductService) DeleteCategory(id uint) error {
 	return s.db.Delete(&models.Category{}, id).Error
 }
 
-func (s *ProductService) CreateProduct(req dto.CreateProductRequest) (*dto.ProductResponse, error) {
+func (s *ProductService) CreateProduct(req *dto.CreateProductRequest) (*dto.ProductResponse, error) {
 	product := models.Product{
 		CategoryID:  req.CategoryID,
 		Name:        req.Name,
