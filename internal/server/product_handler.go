@@ -9,7 +9,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func (s *Server) CreateCategory(c *gin.Context) {
+func (s *Server) createCategory(c *gin.Context) {
 	var req dto.CreateCategoryRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		utils.BadRequestResponse(c, "Invalid request data", err)
@@ -26,7 +26,7 @@ func (s *Server) CreateCategory(c *gin.Context) {
 	utils.SuccessResponse(c, "Category created successfully", response)
 }
 
-func (s *Server) GetCategories(c *gin.Context) {
+func (s *Server) getCategories(c *gin.Context) {
 	productService := services.NewProductService(s.db)
 	response, err := productService.GetCategories()
 	if err != nil {
@@ -37,7 +37,7 @@ func (s *Server) GetCategories(c *gin.Context) {
 	utils.SuccessResponse(c, "Categories retrieved successfully", response)
 }
 
-func (s *Server) UpdateCategory(c *gin.Context) {
+func (s *Server) updateCategory(c *gin.Context) {
 	id, err := strconv.ParseUint(c.Param("id"), 10, 32)
 	if err != nil {
 		utils.BadRequestResponse(c, "Invalid category ID", err)
@@ -60,7 +60,7 @@ func (s *Server) UpdateCategory(c *gin.Context) {
 	utils.SuccessResponse(c, "Category updated successfully", response)
 }
 
-func (s *Server) DeleteCategory(c *gin.Context) {
+func (s *Server) deleteCategory(c *gin.Context) {
 	id, err := strconv.ParseUint(c.Param("id"), 10, 32)
 	if err != nil {
 		utils.BadRequestResponse(c, "Invalid category ID", err)
@@ -76,7 +76,7 @@ func (s *Server) DeleteCategory(c *gin.Context) {
 	utils.SuccessResponse(c, "Category deleted successfully", nil)
 }
 
-func (s *Server) CreateProduct(c *gin.Context) {
+func (s *Server) createProduct(c *gin.Context) {
 	var req dto.CreateProductRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		utils.BadRequestResponse(c, "Invalid request data", err)
@@ -93,7 +93,7 @@ func (s *Server) CreateProduct(c *gin.Context) {
 	utils.SuccessResponse(c, "Product created successfully", response)
 }
 
-func (s *Server) GetProducts(c *gin.Context) {
+func (s *Server) getProducts(c *gin.Context) {
 	page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
 	limit, _ := strconv.Atoi(c.DefaultQuery("limit", "10"))
 
@@ -107,7 +107,7 @@ func (s *Server) GetProducts(c *gin.Context) {
 	utils.PaginatedSuccessResponse(c, "Products retrieved successfully", response, *meta)
 }
 
-func (s *Server) GetProduct(c *gin.Context) {
+func (s *Server) getProduct(c *gin.Context) {
 	id, err := strconv.ParseUint(c.Param("id"), 10, 32)
 	if err != nil {
 		utils.BadRequestResponse(c, "Invalid product ID", err)
@@ -124,7 +124,7 @@ func (s *Server) GetProduct(c *gin.Context) {
 	utils.SuccessResponse(c, "Product retrieved successfully", response)
 }
 
-func (s *Server) UpdateProduct(c *gin.Context) {
+func (s *Server) updateProduct(c *gin.Context) {
 	id, err := strconv.ParseUint(c.Param("id"), 10, 32)
 	if err != nil {
 		utils.BadRequestResponse(c, "Invalid product ID", err)
@@ -147,7 +147,7 @@ func (s *Server) UpdateProduct(c *gin.Context) {
 	utils.SuccessResponse(c, "Product updated successfully", response)
 }
 
-func (s *Server) DeleteProduct(c *gin.Context) {
+func (s *Server) deleteProduct(c *gin.Context) {
 	id, err := strconv.ParseUint(c.Param("id"), 10, 32)
 	if err != nil {
 		utils.BadRequestResponse(c, "Invalid product ID", err)

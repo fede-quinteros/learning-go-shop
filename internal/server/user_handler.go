@@ -7,7 +7,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func (s *Server) GetUserProfile(ctx *gin.Context) {
+func (s *Server) getUserProfile(ctx *gin.Context) {
 	// Get the user ID from the context (assuming you have a middleware that sets it)
 	userID := ctx.GetUint("userID")
 	userService := services.NewUserService(s.db)
@@ -21,7 +21,7 @@ func (s *Server) GetUserProfile(ctx *gin.Context) {
 	utils.SuccessResponse(ctx, "User profile retrieved successfully", profile)
 }
 
-func (s *Server) UpdateUserProfile(ctx *gin.Context) {
+func (s *Server) updateUserProfile(ctx *gin.Context) {
 	var req dto.UpdateProfileRequest
 	if err := ctx.ShouldBindJSON(&req); err != nil {
 		utils.BadRequestResponse(ctx, "Invalid request", err)

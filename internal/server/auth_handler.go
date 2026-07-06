@@ -7,7 +7,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func (s *Server) Register(ctx *gin.Context) {
+func (s *Server) register(ctx *gin.Context) {
 	var req dto.RegisterRequest
 	if err := ctx.ShouldBindJSON(&req); err != nil {
 		utils.BadRequestResponse(ctx, "Invalid request data", err)
@@ -24,7 +24,7 @@ func (s *Server) Register(ctx *gin.Context) {
 	utils.SuccessResponse(ctx, "User registered successfully", response)
 }
 
-func (s *Server) Login(ctx *gin.Context) {
+func (s *Server) login(ctx *gin.Context) {
 	var req dto.LoginRequest
 	if err := ctx.ShouldBindJSON(&req); err != nil {
 		utils.BadRequestResponse(ctx, "Invalid request data", err)
@@ -41,7 +41,7 @@ func (s *Server) Login(ctx *gin.Context) {
 	utils.SuccessResponse(ctx, "User logged in successfully", response)
 }
 
-func (s *Server) RefreshToken(ctx *gin.Context) {
+func (s *Server) refreshToken(ctx *gin.Context) {
 	var req dto.RefreshTokenRequest
 	if err := ctx.ShouldBindJSON(&req); err != nil {
 		utils.BadRequestResponse(ctx, "Invalid request data", err)
@@ -58,7 +58,7 @@ func (s *Server) RefreshToken(ctx *gin.Context) {
 	utils.SuccessResponse(ctx, "Token refreshed successfully", response)
 }
 
-func (s *Server) Logout(ctx *gin.Context) {
+func (s *Server) logout(ctx *gin.Context) {
 	var req dto.RefreshTokenRequest
 	if err := ctx.ShouldBindJSON(&req); err != nil {
 		utils.BadRequestResponse(ctx, "Invalid request data", err)

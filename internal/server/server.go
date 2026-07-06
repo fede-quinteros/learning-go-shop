@@ -36,24 +36,50 @@ func (s *Server) SetupRoutes() *gin.Engine {
 
 	api := router.Group("/api/v1")
 	{
+		// auth routes
 		auth := api.Group("/auth")
 		{ //nolint:gocritic	// Add authentication routes
-			auth.POST("/register", s.Register)
-			auth.POST("/login", s.Login)
-			auth.POST("/refresh", s.RefreshToken)
-			auth.POST("/logout", s.Logout)
+			auth.POST("/register", s.register)
+			auth.POST("/login", s.login)
+			auth.POST("/refresh", s.refreshToken)
+			auth.POST("/logout", s.logout)
 		}
 
+		// admin routes
 		protected := api.Group("/")
 		protected.Use(s.authMiddleware())
 		{
+			// user routes
 			users := protected.Group("/users")
 			{
 				userRoutes := users
-				userRoutes.GET("/profile", s.GetUserProfile)
-				userRoutes.PUT("/profile", s.UpdateUserProfile)
+				userRoutes.GET("/profile", s.getUserProfile)
+				userRoutes.PUT("/profile", s.updateUserProfile)
+			}
+
+			// category routes
+			categories := protected.Group("/categories")
+			{
+				categoryRoutes := categories
+				categoryRoutes.POST("/", s.adminMiddleware(), s.createCategory)
+				categoryRoutes.PUT("/:id", s.adminMiddleware(), s.updateCategory)
+				categoryRoutes.DELETE("/:id", s.adminMiddleware(), s.deleteCategory)
+			}
+
+			// product routes
+			products := protected.Group("/products")
+			{
+				productRoutes := products
+				productRoutes.POST("/", s.adminMiddleware(), s.createProduct)
+				productRoutes.PUT("/:id", s.adminMiddleware(), s.updateProduct)
+				productRoutes.DELETE("/:id", s.adminMiddleware(), s.deleteProduct)
 			}
 		}
+
+		// public routes
+		api.GET("/categories", s.getCategories)
+		api.GET("/products", s.getProducts)
+		api.GET("/products/:id", s.getProduct)
 	}
 
 	return router
