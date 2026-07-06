@@ -4,7 +4,6 @@ import (
 	"strconv"
 
 	"github.com/fede-quinteros/learning-go-shop/internal/dto"
-	"github.com/fede-quinteros/learning-go-shop/internal/services"
 	"github.com/fede-quinteros/learning-go-shop/internal/utils"
 	"github.com/gin-gonic/gin"
 )
@@ -16,8 +15,7 @@ func (s *Server) createCategory(c *gin.Context) {
 		return
 	}
 
-	productService := services.NewProductService(s.db)
-	response, err := productService.CreateCategory(&req)
+	response, err := s.productService.CreateCategory(&req)
 	if err != nil {
 		utils.InternalServerErrorResponse(c, "Failed to create category", err)
 		return
@@ -27,8 +25,7 @@ func (s *Server) createCategory(c *gin.Context) {
 }
 
 func (s *Server) getCategories(c *gin.Context) {
-	productService := services.NewProductService(s.db)
-	response, err := productService.GetCategories()
+	response, err := s.productService.GetCategories()
 	if err != nil {
 		utils.InternalServerErrorResponse(c, "Failed to get categories", err)
 		return
@@ -50,8 +47,7 @@ func (s *Server) updateCategory(c *gin.Context) {
 		return
 	}
 
-	productService := services.NewProductService(s.db)
-	response, err := productService.UpdateCategory(uint(id), &req)
+	response, err := s.productService.UpdateCategory(uint(id), &req)
 	if err != nil {
 		utils.InternalServerErrorResponse(c, "Failed to update category", err)
 		return
@@ -67,8 +63,7 @@ func (s *Server) deleteCategory(c *gin.Context) {
 		return
 	}
 
-	productService := services.NewProductService(s.db)
-	if err := productService.DeleteCategory(uint(id)); err != nil {
+	if err := s.productService.DeleteCategory(uint(id)); err != nil {
 		utils.InternalServerErrorResponse(c, "Failed to delete category", err)
 		return
 	}
@@ -83,8 +78,7 @@ func (s *Server) createProduct(c *gin.Context) {
 		return
 	}
 
-	productService := services.NewProductService(s.db)
-	response, err := productService.CreateProduct(&req)
+	response, err := s.productService.CreateProduct(&req)
 	if err != nil {
 		utils.InternalServerErrorResponse(c, "Failed to create product", err)
 		return
@@ -97,8 +91,7 @@ func (s *Server) getProducts(c *gin.Context) {
 	page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
 	limit, _ := strconv.Atoi(c.DefaultQuery("limit", "10"))
 
-	productService := services.NewProductService(s.db)
-	response, meta, err := productService.GetProducts(page, limit)
+	response, meta, err := s.productService.GetProducts(page, limit)
 	if err != nil {
 		utils.InternalServerErrorResponse(c, "Failed to get products", err)
 		return
@@ -114,8 +107,7 @@ func (s *Server) getProduct(c *gin.Context) {
 		return
 	}
 
-	productService := services.NewProductService(s.db)
-	response, err := productService.GetProduct(uint(id))
+	response, err := s.productService.GetProduct(uint(id))
 	if err != nil {
 		utils.NotFoundResponse(c, "Product not found", err)
 		return
@@ -137,8 +129,7 @@ func (s *Server) updateProduct(c *gin.Context) {
 		return
 	}
 
-	productService := services.NewProductService(s.db)
-	response, err := productService.UpdateProduct(uint(id), &req)
+	response, err := s.productService.UpdateProduct(uint(id), &req)
 	if err != nil {
 		utils.InternalServerErrorResponse(c, "Failed to update product", err)
 		return
@@ -154,8 +145,7 @@ func (s *Server) deleteProduct(c *gin.Context) {
 		return
 	}
 
-	productService := services.NewProductService(s.db)
-	if err := productService.DeleteProduct(uint(id)); err != nil {
+	if err := s.productService.DeleteProduct(uint(id)); err != nil {
 		utils.InternalServerErrorResponse(c, "Failed to delete product", err)
 		return
 	}

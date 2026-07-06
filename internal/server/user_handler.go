@@ -2,7 +2,6 @@ package server
 
 import (
 	"github.com/fede-quinteros/learning-go-shop/internal/dto"
-	"github.com/fede-quinteros/learning-go-shop/internal/services"
 	"github.com/fede-quinteros/learning-go-shop/internal/utils"
 	"github.com/gin-gonic/gin"
 )
@@ -10,9 +9,8 @@ import (
 func (s *Server) getUserProfile(ctx *gin.Context) {
 	// Get the user ID from the context (assuming you have a middleware that sets it)
 	userID := ctx.GetUint("userID")
-	userService := services.NewUserService(s.db)
 
-	profile, err := userService.GetProfile(userID)
+	profile, err := s.userService.GetProfile(userID)
 	if err != nil {
 		utils.NotFoundResponse(ctx, "User not found", err)
 		return
@@ -29,9 +27,7 @@ func (s *Server) updateUserProfile(ctx *gin.Context) {
 	}
 	userID := ctx.GetUint("userID")
 
-	userService := services.NewUserService(s.db)
-
-	response, err := userService.UpdateProfile(userID, &req)
+	response, err := s.userService.UpdateProfile(userID, &req)
 	if err != nil {
 		utils.InternalServerErrorResponse(ctx, "Failed to update user profile", err)
 		return

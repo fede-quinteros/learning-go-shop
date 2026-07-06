@@ -2,7 +2,6 @@ package server
 
 import (
 	"github.com/fede-quinteros/learning-go-shop/internal/dto"
-	"github.com/fede-quinteros/learning-go-shop/internal/services"
 	"github.com/fede-quinteros/learning-go-shop/internal/utils"
 	"github.com/gin-gonic/gin"
 )
@@ -14,8 +13,7 @@ func (s *Server) register(ctx *gin.Context) {
 		return
 	}
 
-	authService := services.NewAuthService(s.db, s.Config)
-	response, err := authService.Register(&req)
+	response, err := s.authService.Register(&req)
 	if err != nil {
 		utils.BadRequestResponse(ctx, "Failed to register user", err)
 		return
@@ -31,8 +29,7 @@ func (s *Server) login(ctx *gin.Context) {
 		return
 	}
 
-	authService := services.NewAuthService(s.db, s.Config)
-	response, err := authService.Login(&req)
+	response, err := s.authService.Login(&req)
 	if err != nil {
 		utils.UnauthorizedResponse(ctx, "Failed to login user", err)
 		return
@@ -48,8 +45,7 @@ func (s *Server) refreshToken(ctx *gin.Context) {
 		return
 	}
 
-	authService := services.NewAuthService(s.db, s.Config)
-	response, err := authService.RefreshToken(&req)
+	response, err := s.authService.RefreshToken(&req)
 	if err != nil {
 		utils.UnauthorizedResponse(ctx, "Failed to refresh token", err)
 		return
@@ -65,8 +61,7 @@ func (s *Server) logout(ctx *gin.Context) {
 		return
 	}
 
-	authService := services.NewAuthService(s.db, s.Config)
-	err := authService.Logout(req.RefreshToken)
+	err := s.authService.Logout(req.RefreshToken)
 	if err != nil {
 		utils.InternalServerErrorResponse(ctx, "Failed to logout user", err)
 		return
