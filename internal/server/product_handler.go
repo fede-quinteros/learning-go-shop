@@ -152,3 +152,30 @@ func (s *Server) deleteProduct(c *gin.Context) {
 
 	utils.SuccessResponse(c, "Product deleted successfully", nil)
 }
+
+func (s *Server) uploadProductImage(ctx *gin.Context) {
+	id, err := strconv.ParseUint(ctx.Param("id"), 10, 32)
+	if err != nil {
+		utils.BadRequestResponse(ctx, "Invalid product ID", err)
+		return
+	}
+
+	file, err := ctx.FormFile("image")
+	if err != nil {
+		utils.BadRequestResponse(ctx, "Failed to retrieve image file", err)
+		return
+	}
+
+	url, err := s.uploadService.UploadProductImage(uint(id), file)
+	if err != nil {
+		utils.InternalServerErrorResponse(ctx, "Failed to upload image", err)
+		return
+	}
+
+	if err := s.productService.AddProductImage(uint(id), url, file.Filename); err != nil {
+		utils.InternalServerErrorResponse(ctx, "Failed to add image to product", err)
+		return
+	}
+
+	utils.SuccessResponse(ctx, "Image uploaded successfully", url)
+}

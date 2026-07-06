@@ -17,6 +17,7 @@ type Server struct {
 	authService    *services.AuthService
 	userService    *services.UserService
 	productService *services.ProductService
+	uploadService  *services.UploadService
 }
 
 func New(cfg *config.Config,
@@ -24,7 +25,8 @@ func New(cfg *config.Config,
 	logger *zerolog.Logger,
 	authService *services.AuthService,
 	userService *services.UserService,
-	productService *services.ProductService) *Server {
+	productService *services.ProductService,
+	uploadService *services.UploadService) *Server {
 	return &Server{
 		Config:         cfg,
 		db:             db,
@@ -32,6 +34,7 @@ func New(cfg *config.Config,
 		authService:    authService,
 		userService:    userService,
 		productService: productService,
+		uploadService:  uploadService,
 	}
 }
 
@@ -45,6 +48,8 @@ func (s *Server) SetupRoutes() *gin.Engine {
 
 	// Add routes
 	router.GET("/health", s.healthCheckHandler)
+
+	router.Static("/uploads", "./uploads")
 
 	api := router.Group("/api/v1")
 	{
@@ -85,6 +90,7 @@ func (s *Server) SetupRoutes() *gin.Engine {
 				productRoutes.POST("/", s.adminMiddleware(), s.createProduct)
 				productRoutes.PUT("/:id", s.adminMiddleware(), s.updateProduct)
 				productRoutes.DELETE("/:id", s.adminMiddleware(), s.deleteProduct)
+				productRoutes.POST("/:id/images", s.adminMiddleware(), s.uploadProductImage)
 			}
 		}
 

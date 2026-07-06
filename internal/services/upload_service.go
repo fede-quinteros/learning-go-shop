@@ -26,7 +26,7 @@ func (s *UploadService) UploadProductImage(productID uint, file *multipart.FileH
 		return "", fmt.Errorf("invalid image extension: %s", ext)
 	}
 
-	path := fmt.Sprintf("products/%d%s", productID, file.Filename)
+	path := fmt.Sprintf("products/%d/%s", productID, file.Filename)
 
 	return s.provider.UploadFile(file, path)
 }
