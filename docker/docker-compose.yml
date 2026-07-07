@@ -9,22 +9,23 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - postgres-data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data
   
   localstack:
-    image: localstack/localstack:latest
+    image: localstack/localstack:4.5
     container_name: localstack-container
     environment:
       - SERVICES=s3,sqs
+      - DEFAULT_REGION=us-east-1
       - AWS_ACCESS_KEY_ID=test
       - AWS_SECRET_ACCESS_KEY=test
       - DATA_DIR=/tmp/localstack/data
-      - LOCALSTACK_AUTH_TOKEN=ls-GopODEBU-Cuze-7703-0052-roHeKIkE55e7
     ports:
       - "4566:4566"
     volumes:
-      - localstack-data:/var/lib/localstack
+      - localstack_data:/var/lib/localstack
+      - ./init/aws/init-localstack.sh:/etc/localstack/init/ready.d/init.sh
 
 volumes:
-  postgres-data:
-  localstack-data:
+  postgres_data:
+  localstack_data:
