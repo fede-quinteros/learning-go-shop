@@ -2,6 +2,7 @@ package services
 
 import (
 	"errors"
+	"log"
 
 	"github.com/fede-quinteros/learning-go-shop/internal/dto"
 	"github.com/fede-quinteros/learning-go-shop/internal/models"
@@ -48,13 +49,14 @@ func (s *CartService) AddToCart(userID uint, req *dto.AddToCartRequest) (*dto.Ca
 
 	// Check if item already exists in cart
 	var cartItem models.CartItem
-	if err := s.db.Where("cart_id = ? AND product_id = ?", cart.ID, req.ProductID).First(&cartItem).Error; err == nil {
+	if err := s.db.Where("cart_id = ? AND product_id = ?", cart.ID, req.ProductID).First(&cartItem).Error; err != nil {
 		// Create a new cart item
 		cartItem := models.CartItem{
 			CartID:    cart.ID,
 			ProductID: req.ProductID,
 			Quantity:  req.Quantity,
 		}
+		log.Printf("cart item: %v", cartItem)
 		s.db.Create(&cartItem)
 	} else {
 		// Update existing cart item
@@ -95,8 +97,9 @@ func (s *CartService) UpdateCartItem(userID, itemID uint, req *dto.UpdateCartIte
 }
 
 func (s *CartService) RemoveFromCart(userID, itemID uint) error {
-	return s.db.Joins("JOIN carts ON cart_items.cart_id = carts.id").
-		Where("cart_items.id = ? AND carts.user_id = ?", itemID, userID).
+	return s.db.Where("id = ? AND cart_id IN (?)", itemID,
+		s.db.Select("id").Table("carts").
+			Where("user_id = ?", userID)).
 		Delete(&models.CartItem{}).Error
 }
 
