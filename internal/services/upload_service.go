@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/fede-quinteros/learning-go-shop/internal/interfaces"
+	"github.com/google/uuid"
 )
 
 type UploadService struct {
@@ -26,7 +27,9 @@ func (s *UploadService) UploadProductImage(productID uint, file *multipart.FileH
 		return "", fmt.Errorf("invalid image extension: %s", ext)
 	}
 
-	path := fmt.Sprintf("products/%d/%s", productID, file.Filename)
+	newFilName := uuid.New().String()
+
+	path := fmt.Sprintf("products/%d/%s%s", productID, newFilName, ext)
 
 	return s.provider.UploadFile(file, path)
 }
