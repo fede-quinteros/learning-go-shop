@@ -26,7 +26,7 @@ func (s *CartService) GetCart(userID uint) (*dto.CartResponse, error) {
 		return nil, err
 	}
 
-	return s.ConvertToCartResponse(&cart), nil
+	return s.convertToCartResponse(&cart), nil
 }
 
 func (s *CartService) AddToCart(userID uint, req *dto.AddToCartRequest) (*dto.CartResponse, error) {
@@ -49,7 +49,7 @@ func (s *CartService) AddToCart(userID uint, req *dto.AddToCartRequest) (*dto.Ca
 
 	// Check if item already exists in cart
 	var cartItem models.CartItem
-	if err := s.db.Where("cart_id = ? AND product_id = ?", cart.ID, req.ProductID).First(&cartItem).Error; err != nil {
+	if err := s.db.Where("cart_id = ? AND product_id = ?", cart.ID, req.ProductID).Unscoped().First(&cartItem).Error; err != nil {
 		// Create a new cart item
 		cartItem := models.CartItem{
 			CartID:    cart.ID,
@@ -60,7 +60,16 @@ func (s *CartService) AddToCart(userID uint, req *dto.AddToCartRequest) (*dto.Ca
 		s.db.Create(&cartItem)
 	} else {
 		// Update existing cart item
-		cartItem.Quantity += req.Quantity
+		if cartItem.DeletedAt.Valid {
+			// Restore deleted cart item
+			cartItem.DeletedAt = gorm.DeletedAt{}
+			// Set quantity to the new quantity
+			cartItem.Quantity = req.Quantity
+		} else {
+			// Accumulate quantity
+			cartItem.Quantity += req.Quantity
+		}
+
 		if cartItem.Quantity > product.Stock {
 			return nil, errors.New("insufficient stock")
 		}
@@ -103,13 +112,14 @@ func (s *CartService) RemoveFromCart(userID, itemID uint) error {
 		Delete(&models.CartItem{}).Error
 }
 
-func (s *CartService) ConvertToCartResponse(cart *models.Cart) *dto.CartResponse {
-	cartItems := make([]dto.CartItemResponse, len(cart.CartItems))
+func (s *CartService) convertToCartResponse(cart *models.Cart) *dto.CartResponse {
+
+	cartItems := make([]dto.CartItemResponse, len(cart.CartItems)) // memory allocation
 	var total float64
 
 	for i := range cart.CartItems {
-		subTotal := float64(cart.CartItems[i].Quantity) * cart.CartItems[i].Product.Price
-		total += subTotal
+		subtotal := float64(cart.CartItems[i].Quantity) * cart.CartItems[i].Product.Price
+		total += subtotal
 
 		cartItems[i] = dto.CartItemResponse{
 			ID: cart.CartItems[i].ID,
@@ -129,8 +139,10 @@ func (s *CartService) ConvertToCartResponse(cart *models.Cart) *dto.CartResponse
 					IsActive:    cart.CartItems[i].Product.Category.IsActive,
 				},
 			},
-			Quantity: cart.CartItems[i].Quantity,
-			Subtotal: subTotal,
+			Quantity:  cart.CartItems[i].Quantity,
+			Subtotal:  subtotal,
+			CreatedAt: cart.CartItems[i].CreatedAt,
+			UpdatedAt: cart.CartItems[i].UpdatedAt,
 		}
 	}
 
@@ -139,5 +151,7 @@ func (s *CartService) ConvertToCartResponse(cart *models.Cart) *dto.CartResponse
 		UserID:    cart.UserID,
 		CartItems: cartItems,
 		Total:     total,
+		CreatedAt: cart.CreatedAt,
+		UpdatedAt: cart.UpdatedAt,
 	}
 }
