@@ -6,6 +6,15 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// @Summary Get user profile
+// @Description Get current authenticated user's profile information
+// @Tags User
+// @Produce json
+// @Security BearerAuth
+// @Success 200 {object} utils.Response{data=dto.UserResponse} "Profile retrieved successfully"
+// @Failure 401 {object} utils.Response "Unauthorized"
+// @Failure 404 {object} utils.Response "User not found"
+// @Router /users/profile [get]
 func (s *Server) getUserProfile(ctx *gin.Context) {
 	// Get the user ID from the context (assuming you have a middleware that sets it)
 	userID := ctx.GetUint("userID")
@@ -19,6 +28,17 @@ func (s *Server) getUserProfile(ctx *gin.Context) {
 	utils.SuccessResponse(ctx, "User profile retrieved successfully", profile)
 }
 
+// @Summary Update user profile
+// @Description Update current authenticated user's profile information
+// @Tags User
+// @Accept json
+// @Produce json
+// @Security BearerAuth
+// @Param request body dto.UpdateProfileRequest true "Profile update data"
+// @Success 200 {object} utils.Response{data=dto.UserResponse} "Profile updated successfully"
+// @Failure 400 {object} utils.Response "Invalid request data"
+// @Failure 401 {object} utils.Response "Unauthorized"
+// @Router /users/profile [put]
 func (s *Server) updateUserProfile(ctx *gin.Context) {
 	var req dto.UpdateProfileRequest
 	if err := ctx.ShouldBindJSON(&req); err != nil {
