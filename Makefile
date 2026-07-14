@@ -11,7 +11,9 @@ help:
 	@echo "  migrate-down   Run database migrations down"
 
 build:
-	go build -o bin/app ./cmd/api
+	@echo "Building all binaries..."
+	go build -o bin/api ./cmd/api
+	go build -o bin/notifier ./cmd/notifier
 
 run:
 	go run ./cmd/api
