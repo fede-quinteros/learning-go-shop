@@ -12,6 +12,7 @@ import (
 
 	"github.com/fede-quinteros/learning-go-shop/internal/config"
 	"github.com/fede-quinteros/learning-go-shop/internal/database"
+	"github.com/fede-quinteros/learning-go-shop/internal/events"
 	"github.com/fede-quinteros/learning-go-shop/internal/interfaces"
 	"github.com/fede-quinteros/learning-go-shop/internal/logger"
 	"github.com/fede-quinteros/learning-go-shop/internal/providers"
@@ -58,9 +59,18 @@ func main() {
 	}
 	defer mainDB.Close()
 
+	ctx := context.Background()
+
+	eventPublisher, err := events.NewEventPublisher(ctx, &cfg.AWS)
+	if err != nil {
+		log.Error().Err(err).Msg("Failed to create event publisher")
+		return
+	}
+	defer eventPublisher.Close()
+
 	gin.SetMode(cfg.Server.GinMode)
 
-	authService := services.NewAuthService(db, cfg)
+	authService := services.NewAuthService(db, cfg, eventPublisher)
 	userService := services.NewUserService(db)
 	productService := services.NewProductService(db)
 	cartService := services.NewCartService(db)
