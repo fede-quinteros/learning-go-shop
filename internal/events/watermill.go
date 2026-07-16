@@ -26,7 +26,7 @@ func NewEventPublisher(ctx context.Context, cfg *appconfig.AWSConfig) (*EventPub
 	// Create AWS config
 	awsConfig, err := providers.CreateAWSConfig(ctx, cfg.S3Endpoint, cfg.Region)
 	if err != nil {
-		return nil, fmt.Errorf("Failed to create AWS config: %w", err)
+		return nil, fmt.Errorf("failed to create AWS config: %w", err)
 	}
 
 	// Create Watermill SQS publisher config
@@ -38,7 +38,7 @@ func NewEventPublisher(ctx context.Context, cfg *appconfig.AWSConfig) (*EventPub
 	// Create the publisher with custom config
 	publisher, err := sqs.NewPublisher(publisherConfig, logger)
 	if err != nil {
-		return nil, fmt.Errorf("Failed to create SQS publisher: %w", err)
+		return nil, fmt.Errorf("failed to create SQS publisher: %w", err)
 	}
 
 	return &EventPublisher{

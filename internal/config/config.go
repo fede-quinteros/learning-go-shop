@@ -104,7 +104,7 @@ func Load() (*Config, error) {
 			Port:     smtpPort,
 			Username: getEnv("SMTP_USERNAME", ""),
 			Password: getEnv("SMTP_PASSWORD", ""),
-			From:     getEnv("SMTP_FROM", "no-reply@localhost"),
+			From:     getEnv("SMTP_FROM", "noreply@shop.com"),
 		},
 	}, nil
 

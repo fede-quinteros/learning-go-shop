@@ -31,18 +31,18 @@ func NewEmailNotifier(config *SMTPConfig) *EmailNotifier {
 }
 
 func (e *EmailNotifier) SendSimpleEmail(email *SimpleEmail) error {
-	addr := net.JoinHostPort(e.config.Host, fmt.Sprintf("%d", e.config.Port))
+	addr := fmt.Sprintf("%s:%d", e.config.Host, e.config.Port)
 
 	// Connect directly without TLS for development
 	conn, err := net.Dial("tcp", addr)
 	if err != nil {
-		return fmt.Errorf("failed to connect to SMTP server: %w", err)
+		return err
 	}
 	defer conn.Close()
 
 	client, err := smtp.NewClient(conn, e.config.Host)
 	if err != nil {
-		return fmt.Errorf("failed to create SMTP client: %w", err)
+		return err
 	}
 	defer func() {
 		_ = client.Quit()
@@ -50,7 +50,6 @@ func (e *EmailNotifier) SendSimpleEmail(email *SimpleEmail) error {
 
 	if e.config.Username != "" || e.config.Password != "" {
 		auth := smtp.PlainAuth("", e.config.Username, e.config.Password, e.config.Host)
-
 		if err := client.Auth(auth); err != nil {
 			return err
 		}
@@ -72,7 +71,7 @@ func (e *EmailNotifier) SendSimpleEmail(email *SimpleEmail) error {
 		return err
 	}
 
-	msg := fmt.Sprintf("From %s\r\nTo: %s\r\nSubject: %s\r\n\r\n%s",
+	msg := fmt.Sprintf("From: %s\r\nTo: %s\r\nSubject: %s\r\n\r\n%s",
 		e.config.From, email.To, email.Subject, email.Body)
 
 	_, err = w.Write([]byte(msg))

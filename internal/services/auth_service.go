@@ -9,6 +9,7 @@ import (
 	"github.com/fede-quinteros/learning-go-shop/internal/dto"
 	"github.com/fede-quinteros/learning-go-shop/internal/events"
 	"github.com/fede-quinteros/learning-go-shop/internal/models"
+	"github.com/fede-quinteros/learning-go-shop/internal/notifications"
 	"github.com/fede-quinteros/learning-go-shop/internal/utils"
 	"gorm.io/gorm"
 )
@@ -118,9 +119,9 @@ func (s *AuthService) generateAuthResponse(user *models.User) (*dto.AuthResponse
 	if err := s.db.Create(&refreshTokenModel).Error; err != nil {
 		return nil, err
 	}
-	
+
 	// Publish user logged in event
-	if err := s.eventPublisher.Publish("USER_LOGGED_IN", user, map[string]string{}); err != nil {
+	if err := s.eventPublisher.Publish(notifications.UserLoggedIn, user, map[string]string{}); err != nil {
 		return nil, fmt.Errorf("failed to publish user logged in event: %w", err)
 	}
 
