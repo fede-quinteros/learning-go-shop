@@ -1,4 +1,4 @@
-.PHONY: build run dev lint migrate-up migrate-down help docs-generate
+.PHONY: build run dev lint migrate-up migrate-down help docs-generate graph-generate
 
 help:
 	@echo "Makefile commands:"
@@ -42,3 +42,7 @@ docker-up:
 
 docker-down:
 	docker-compose -f docker/docker-compose.yml down
+
+graph-generate:
+	go get github.com/99designs/gqlgen@v0.17.94
+	go run github.com/99designs/gqlgen generate
