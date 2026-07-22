@@ -273,9 +273,9 @@ func (r *queryResolver) Products(ctx context.Context, page, limit *int) (*model.
 	}
 
 	edges := make([]*model.ProductEdge, len(products))
-	for i, product := range products {
+	for i := range products {
 		edges[i] = &model.ProductEdge{
-			Node: &product,
+			Node: &products[i],
 		}
 	}
 
@@ -393,9 +393,9 @@ func (r *Resolver) Mutation() graph.MutationResolver { return &mutationResolver{
 // Query returns graph.QueryResolver implementation.
 func (r *Resolver) Query() graph.QueryResolver { return &queryResolver{r} }
 
-func normalizePagination(page, limit *int) (int, int) {
-	p := 1
-	l := 10
+func normalizePagination(page, limit *int) (p, l int) {
+	p = 1
+	l = 10
 
 	if page != nil && *page > 0 {
 		p = *page
