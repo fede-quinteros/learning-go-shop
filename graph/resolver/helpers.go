@@ -1,0 +1,50 @@
+package resolver
+
+import (
+	"context"
+	"errors"
+)
+
+var (
+	ErrUnauthorized = errors.New("unauthorized")
+)
+
+const adminRole = "admin"
+
+// GetUserIDFromContext returns the user ID from GraphQL context
+func GetUserIDFromContext(ctx context.Context) (uint, error) {
+	userID := ctx.Value("userID")
+	if userID == nil {
+		return 0, ErrUnauthorized
+	}
+
+	if id, ok := userID.(uint); ok {
+		return id, nil
+	}
+
+	return 0, ErrUnauthorized
+}
+
+// GetUserRoleFromContext returns the user role from GraphQL context
+func GetUserRoleFromContext(ctx context.Context) (string, error) {
+	userRole := ctx.Value("userRole")
+	if userRole == nil {
+		return "", ErrUnauthorized
+	}
+
+	if role, ok := userRole.(string); ok {
+		return role, nil
+	}
+
+	return "", ErrUnauthorized
+}
+
+// IsAdminFromContext returns true if the user is an admin
+func IsAdminFromContext(ctx context.Context) bool {
+	userRole, err := GetUserRoleFromContext(ctx)
+	if err != nil {
+		return false
+	}
+
+	return userRole == adminRole
+}
