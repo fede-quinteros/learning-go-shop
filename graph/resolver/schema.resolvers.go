@@ -233,9 +233,19 @@ func (r *mutationResolver) RemoveFromCart(ctx context.Context, id string) (bool,
 	return true, nil
 }
 
-// CreateOrder is the resolver for the createOrder field.
+// CreateOrder is the resolver for the createOrder field. - User action
 func (r *mutationResolver) CreateOrder(ctx context.Context) (*dto.OrderResponse, error) {
-	panic(fmt.Errorf("not implemented: CreateOrder - createOrder"))
+	userID, err := GetUserIDFromContext(ctx)
+	if err != nil {
+		return nil, ErrUnauthorized
+	}
+
+	response, err := r.orderService.CreateOrder(userID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to create order: %w", err)
+	}
+
+	return response, nil
 }
 
 // Me is the resolver for the me field.
@@ -255,14 +265,7 @@ func (r *queryResolver) Me(ctx context.Context) (*dto.UserResponse, error) {
 
 // Products is the resolver for the products field.
 func (r *queryResolver) Products(ctx context.Context, page, limit *int) (*model.ProductConnection, error) {
-	p := 1
-	l := 10
-	if page != nil {
-		p = *page
-	}
-	if limit != nil {
-		l = *limit
-	}
+	p, l := normalizePagination(page, limit)
 
 	products, meta, err := r.productService.GetProducts(p, l)
 	if err != nil {
@@ -334,12 +337,54 @@ func (r *queryResolver) Cart(ctx context.Context) (*dto.CartResponse, error) {
 
 // Orders is the resolver for the orders field.
 func (r *queryResolver) Orders(ctx context.Context, page, limit *int) (*model.OrderConnection, error) {
-	panic(fmt.Errorf("not implemented: Orders - orders"))
+	userID, err := GetUserIDFromContext(ctx)
+	if err != nil {
+		return nil, ErrUnauthorized
+	}
+
+	p, l := normalizePagination(page, limit)
+
+	orders, meta, err := r.orderService.GetOrders(userID, p, l)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get orders: %w", err)
+	}
+
+	edges := make([]*model.OrderEdge, len(orders))
+	for i, order := range orders {
+		edges[i] = &model.OrderEdge{
+			Node: &order,
+		}
+	}
+
+	return &model.OrderConnection{
+		Edges: edges,
+		PageInfo: &model.PageInfo{
+			Page:       meta.Page,
+			Limit:      meta.Limit,
+			Total:      int(meta.Total),
+			TotalPages: meta.TotalPages,
+		},
+	}, nil
 }
 
 // Order is the resolver for the order field.
 func (r *queryResolver) Order(ctx context.Context, id string) (*dto.OrderResponse, error) {
-	panic(fmt.Errorf("not implemented: Order - order"))
+	userID, err := GetUserIDFromContext(ctx)
+	if err != nil {
+		return nil, ErrUnauthorized
+	}
+
+	orderID, err := r.parseID(id)
+	if err != nil {
+		return nil, fmt.Errorf("invalid order id: %w", err)
+	}
+
+	response, err := r.orderService.GetOrder(userID, orderID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get order: %w", err)
+	}
+
+	return response, nil
 }
 
 // Mutation returns graph.MutationResolver implementation.
@@ -347,3 +392,17 @@ func (r *Resolver) Mutation() graph.MutationResolver { return &mutationResolver{
 
 // Query returns graph.QueryResolver implementation.
 func (r *Resolver) Query() graph.QueryResolver { return &queryResolver{r} }
+
+func normalizePagination(page, limit *int) (int, int) {
+	p := 1
+	l := 10
+
+	if page != nil && *page > 0 {
+		p = *page
+	}
+	if limit != nil && *limit > 0 {
+		l = *limit
+	}
+
+	return p, l
+}
