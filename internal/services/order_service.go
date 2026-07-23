@@ -187,8 +187,9 @@ func (s *OrderService) convertToOrderResponse(order *models.Order) *dto.OrderRes
 					IsActive:    item.Product.Category.IsActive,
 				},
 			},
-			Quantity: item.Quantity,
-			Price:    item.Price,
+			Quantity:  item.Quantity,
+			Price:     item.Price,
+			CreatedAt: item.CreatedAt,
 		}
 	}
 
@@ -198,6 +199,7 @@ func (s *OrderService) convertToOrderResponse(order *models.Order) *dto.OrderRes
 		Status:      string(order.Status),
 		TotalAmount: order.TotalAmount,
 		OrderItems:  orderItems,
-		CreatedAt:   order.CreatedAt.Format(defaultDateFormat),
+		CreatedAt:   order.CreatedAt,
+		UpdatedAt:   order.UpdatedAt,
 	}
 }
