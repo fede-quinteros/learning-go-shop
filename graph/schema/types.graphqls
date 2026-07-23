@@ -61,6 +61,7 @@ type CartItem {
     subtotal: Float!
 
     created_at: Time!
+    updated_at: Time!
 }
 
 type Cart {
@@ -89,7 +90,7 @@ type Order {
     status: String!
     total_amount: Float!
     order_items: [OrderItem!]!
-    
+
     created_at: Time!
     updated_at: Time!
 }
