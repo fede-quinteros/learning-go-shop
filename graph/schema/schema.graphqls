@@ -11,8 +11,7 @@ type Query {
 
     orders(page: Int = 1, limit: Int = 10): OrderConnection!
     order(id: ID!): Order
-
-
+    
 }
 
 type Mutation {

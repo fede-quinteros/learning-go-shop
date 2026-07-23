@@ -8,7 +8,6 @@ package resolver
 import (
 	"context"
 	"fmt"
-	"time"
 
 	"github.com/fede-quinteros/learning-go-shop/graph"
 	"github.com/fede-quinteros/learning-go-shop/internal/dto"
@@ -42,16 +41,6 @@ func (r *orderResolver) ID(ctx context.Context, obj *dto.OrderResponse) (string,
 // UserID is the resolver for the user_id field.
 func (r *orderResolver) UserID(ctx context.Context, obj *dto.OrderResponse) (string, error) {
 	return fmt.Sprintf("%d", obj.UserID), nil
-}
-
-// CreatedAt is the resolver for the created_at field.
-func (r *orderResolver) CreatedAt(ctx context.Context, obj *dto.OrderResponse) (*time.Time, error) {
-	panic(fmt.Errorf("not implemented: CreatedAt - created_at"))
-}
-
-// UpdatedAt is the resolver for the updated_at field.
-func (r *orderResolver) UpdatedAt(ctx context.Context, obj *dto.OrderResponse) (*time.Time, error) {
-	panic(fmt.Errorf("not implemented: UpdatedAt - updated_at"))
 }
 
 // ID is the resolver for the id field.
