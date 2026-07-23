@@ -48,3 +48,17 @@ func IsAdminFromContext(ctx context.Context) bool {
 
 	return userRole == adminRole
 }
+
+func normalizePagination(page, limit *int) (p, l int) {
+	p = 1
+	l = 10
+
+	if page != nil && *page > 0 {
+		p = *page
+	}
+	if limit != nil && *limit > 0 {
+		l = *limit
+	}
+
+	return p, l
+}
