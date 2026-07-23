@@ -51,10 +51,10 @@ func (s *Server) graphqlHandler() gin.HandlerFunc {
 }
 
 func (s *Server) playgroundHandler() gin.HandlerFunc {
-	h := playground.Handler("GraphQL playground", "/graphql")
+	h := playground.Handler("GraphQL Playground", "/graphql/")
 
-	return func(ctx *gin.Context) {
-		h.ServeHTTP(ctx.Writer, ctx.Request)
+	return func(c *gin.Context) {
+		h.ServeHTTP(c.Writer, c.Request)
 	}
 }
 

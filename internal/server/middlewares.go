@@ -32,9 +32,9 @@ func (s *Server) authMiddleware() gin.HandlerFunc {
 			return
 		}
 
-		ctx.Set("userID", claims.UserID)
-		ctx.Set("email", claims.Email)
-		ctx.Set("role", claims.Role)
+		ctx.Set("user_id", claims.UserID)
+		ctx.Set("user_email", claims.Email)
+		ctx.Set("user_role", claims.Role)
 
 		ctx.Next()
 	}

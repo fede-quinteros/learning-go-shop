@@ -13,7 +13,7 @@ const adminRole = "admin"
 
 // GetUserIDFromContext returns the user ID from GraphQL context
 func GetUserIDFromContext(ctx context.Context) (uint, error) {
-	userID := ctx.Value("userID")
+	userID := ctx.Value("user_id")
 	if userID == nil {
 		return 0, ErrUnauthorized
 	}
@@ -27,7 +27,7 @@ func GetUserIDFromContext(ctx context.Context) (uint, error) {
 
 // GetUserRoleFromContext returns the user role from GraphQL context
 func GetUserRoleFromContext(ctx context.Context) (string, error) {
-	userRole := ctx.Value("userRole")
+	userRole := ctx.Value("user_role")
 	if userRole == nil {
 		return "", ErrUnauthorized
 	}
