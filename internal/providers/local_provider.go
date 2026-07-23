@@ -18,7 +18,7 @@ func NewLocalUploadProvider(basePath string) *LocalUploadProvider {
 func (p *LocalUploadProvider) UploadFile(file *multipart.FileHeader, path string) (string, error) {
 	fullPath := filepath.Join(p.basePath, path)
 
-	if err := os.MkdirAll(filepath.Dir(fullPath), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(fullPath), 0o755); err != nil {
 		return "", err
 	}
 

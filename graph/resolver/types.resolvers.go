@@ -13,6 +13,17 @@ import (
 	"github.com/fede-quinteros/learning-go-shop/internal/dto"
 )
 
+type (
+	cartResolver         struct{ *Resolver }
+	cartItemResolver     struct{ *Resolver }
+	categoryResolver     struct{ *Resolver }
+	orderResolver        struct{ *Resolver }
+	orderItemResolver    struct{ *Resolver }
+	productResolver      struct{ *Resolver }
+	productImageResolver struct{ *Resolver }
+	userResolver         struct{ *Resolver }
+)
+
 // ID is the resolver for the id field.
 func (r *cartResolver) ID(ctx context.Context, obj *dto.CartResponse) (string, error) {
 	return fmt.Sprintf("%d", obj.ID), nil
@@ -91,14 +102,3 @@ func (r *Resolver) ProductImage() graph.ProductImageResolver { return &productIm
 
 // User returns graph.UserResolver implementation.
 func (r *Resolver) User() graph.UserResolver { return &userResolver{r} }
-
-type (
-	cartResolver         struct{ *Resolver }
-	cartItemResolver     struct{ *Resolver }
-	categoryResolver     struct{ *Resolver }
-	orderResolver        struct{ *Resolver }
-	orderItemResolver    struct{ *Resolver }
-	productResolver      struct{ *Resolver }
-	productImageResolver struct{ *Resolver }
-	userResolver         struct{ *Resolver }
-)

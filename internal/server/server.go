@@ -7,7 +7,6 @@ import (
 	"github.com/fede-quinteros/learning-go-shop/internal/services"
 	"github.com/gin-gonic/gin"
 	"github.com/rs/zerolog"
-	"gorm.io/gorm"
 
 	_ "github.com/fede-quinteros/learning-go-shop/docs"
 
@@ -17,7 +16,6 @@ import (
 
 type Server struct {
 	Config         *config.Config
-	db             *gorm.DB
 	logger         *zerolog.Logger
 	authService    *services.AuthService
 	userService    *services.UserService
@@ -28,7 +26,6 @@ type Server struct {
 }
 
 func New(cfg *config.Config,
-	db *gorm.DB,
 	logger *zerolog.Logger,
 	authService *services.AuthService,
 	userService *services.UserService,
@@ -38,7 +35,6 @@ func New(cfg *config.Config,
 	orderService *services.OrderService) *Server {
 	return &Server{
 		Config:         cfg,
-		db:             db,
 		logger:         logger,
 		authService:    authService,
 		userService:    userService,

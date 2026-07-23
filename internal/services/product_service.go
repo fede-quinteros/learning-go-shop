@@ -221,7 +221,7 @@ func (s *ProductService) ConvertProductToResponse(product *models.Product) *dto.
 			Description: product.Category.Description,
 			IsActive:    product.Category.IsActive,
 		},
-		Images: images,
+		Images:    images,
 		CreatedAt: product.CreatedAt,
 		UpdatedAt: product.UpdatedAt,
 	}

@@ -13,6 +13,12 @@ import (
 	"github.com/fede-quinteros/learning-go-shop/internal/dto"
 )
 
+type (
+	addToCartInputResolver     struct{ *Resolver }
+	createProductInputResolver struct{ *Resolver }
+	updateProductInputResolver struct{ *Resolver }
+)
+
 // ProductID is the resolver for the product_id field.
 func (r *addToCartInputResolver) ProductID(ctx context.Context, obj *dto.AddToCartRequest, data string) error {
 	panic(fmt.Errorf("not implemented: ProductID - product_id"))
@@ -40,9 +46,3 @@ func (r *Resolver) CreateProductInput() graph.CreateProductInputResolver {
 func (r *Resolver) UpdateProductInput() graph.UpdateProductInputResolver {
 	return &updateProductInputResolver{r}
 }
-
-type (
-	addToCartInputResolver     struct{ *Resolver }
-	createProductInputResolver struct{ *Resolver }
-	updateProductInputResolver struct{ *Resolver }
-)

@@ -18,6 +18,15 @@ linters:
   settings:
     errcheck:
       check-type-assertions: true
+      exclude-functions:
+        - (io.Closer).Close
+        - (*os.File).Close
+        - (net.Conn).Close
+        - (*sql.DB).Close
+        - (*sql.Tx).Close
+        - (*sql.Conn).Close
+        - (*sqs.Subscriber).Close
+        - (*sqs.Publisher).Close
 
     gocritic:
       enabled-tags:

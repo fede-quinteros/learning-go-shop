@@ -3,6 +3,8 @@ package resolver
 import (
 	"context"
 	"errors"
+
+	"github.com/fede-quinteros/learning-go-shop/internal/utils"
 )
 
 var (
@@ -13,7 +15,7 @@ const adminRole = "admin"
 
 // GetUserIDFromContext returns the user ID from GraphQL context
 func GetUserIDFromContext(ctx context.Context) (uint, error) {
-	userID := ctx.Value("user_id")
+	userID := ctx.Value(utils.UserIDKey)
 	if userID == nil {
 		return 0, ErrUnauthorized
 	}
@@ -27,7 +29,7 @@ func GetUserIDFromContext(ctx context.Context) (uint, error) {
 
 // GetUserRoleFromContext returns the user role from GraphQL context
 func GetUserRoleFromContext(ctx context.Context) (string, error) {
-	userRole := ctx.Value("user_role")
+	userRole := ctx.Value(utils.UserRoleKey)
 	if userRole == nil {
 		return "", ErrUnauthorized
 	}

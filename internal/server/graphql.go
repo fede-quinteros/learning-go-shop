@@ -10,6 +10,7 @@ import (
 	"github.com/99designs/gqlgen/graphql/playground"
 	"github.com/fede-quinteros/learning-go-shop/graph"
 	"github.com/fede-quinteros/learning-go-shop/graph/resolver"
+	"github.com/fede-quinteros/learning-go-shop/internal/utils"
 	"github.com/gin-gonic/gin"
 	"github.com/vektah/gqlparser/v2/ast"
 )
@@ -76,13 +77,14 @@ func (s *Server) playgroundProtectedHandler() gin.HandlerFunc {
 
 func (s *Server) graphqlMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
-		userID, _ := c.Get("user_id")
-		userEmail, _ := c.Get("user_email")
-		userRole, _ := c.Get("user_role")
+		userID, _ := c.Get(utils.UserIDKey)
+		userEmail, _ := c.Get(utils.UserEmailKey)
+		userRole, _ := c.Get(utils.UserRoleKey)
 
-		ctx := context.WithValue(c.Request.Context(), "user_id", userID)
-		ctx = context.WithValue(ctx, "user_email", userEmail)
-		ctx = context.WithValue(ctx, "user_role", userRole)
+		ctx := context.WithValue(c.Request.Context(), utils.UserIDKey, userID)
+		ctx = context.WithValue(ctx, utils.UserEmailKey, userEmail)
+		ctx = context.WithValue(ctx, utils.UserRoleKey, userRole)
+		ctx = context.WithValue(ctx, utils.GinContextKey, c)
 
 		c.Request = c.Request.WithContext(ctx)
 		c.Next()
