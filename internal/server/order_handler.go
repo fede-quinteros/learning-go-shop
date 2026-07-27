@@ -1,0 +1,85 @@
+package server
+
+import (
+	"strconv"
+
+	_ "github.com/fede-quinteros/learning-go-shop/internal/dto"
+	"github.com/fede-quinteros/learning-go-shop/internal/utils"
+	"github.com/gin-gonic/gin"
+)
+
+// @Summary Create an order
+// @Description Create an order from the current user's cart
+// @Tags Orders
+// @Produce json
+// @Security BearerAuth
+// @Success 201 {object} utils.Response{data=dto.OrderResponse} "Order created successfully"
+// @Failure 400 {object} utils.Response "Cart is empty or insufficient stock"
+// @Failure 401 {object} utils.Response "Unauthorized"
+// @Router /orders [post]
+func (s *Server) createOrder(ctx *gin.Context) {
+	userID := ctx.GetUint("userID")
+
+	order, err := s.orderService.CreateOrder(userID)
+	if err != nil {
+		utils.BadRequestResponse(ctx, "Failed to create order", err)
+		return
+	}
+
+	utils.SuccessResponse(ctx, "Order created successfully", order)
+}
+
+// @Summary Get user's orders
+// @Description Retrieve paginated list of user's orders
+// @Tags Orders
+// @Produce json
+// @Security BearerAuth
+// @Param page query int false "Page number" default(1)
+// @Param limit query int false "Items per page" default(10)
+// @Success 200 {object} utils.PaginatedResponse{data=[]dto.OrderResponse} "Orders retrieved successfully"
+// @Failure 401 {object} utils.Response "Unauthorized"
+// @Failure 500 {object} utils.Response "Internal server error"
+// @Router /orders [get]
+func (s *Server) getOrders(ctx *gin.Context) {
+	userID := ctx.GetUint("userID")
+
+	page, _ := strconv.Atoi(ctx.DefaultQuery("page", "1"))
+	limit, _ := strconv.Atoi(ctx.DefaultQuery("limit", "10"))
+
+	orders, meta, err := s.orderService.GetOrders(userID, page, limit)
+	if err != nil {
+		utils.InternalServerErrorResponse(ctx, "Failed to retrieve orders", err)
+		return
+	}
+
+	utils.PaginatedSuccessResponse(ctx, "Orders retrieved successfully", orders, *meta)
+}
+
+// @Summary Get order by ID
+// @Description Retrieve detailed information about a specific order
+// @Tags Orders
+// @Produce json
+// @Security BearerAuth
+// @Param id path int true "Order ID"
+// @Success 200 {object} utils.Response{data=dto.OrderResponse} "Order retrieved successfully"
+// @Failure 400 {object} utils.Response "Invalid order ID"
+// @Failure 401 {object} utils.Response "Unauthorized"
+// @Failure 404 {object} utils.Response "Order not found"
+// @Router /orders/{id} [get]
+func (s *Server) getOrder(ctx *gin.Context) {
+	userID := ctx.GetUint("userID")
+
+	orderID, err := strconv.ParseUint(ctx.Param("id"), 10, 32)
+	if err != nil {
+		utils.BadRequestResponse(ctx, "Invalid order ID", err)
+		return
+	}
+
+	order, err := s.orderService.GetOrder(userID, uint(orderID))
+	if err != nil {
+		utils.NotFoundResponse(ctx, "Order not found", err)
+		return
+	}
+
+	utils.SuccessResponse(ctx, "Order retrieved successfully", order)
+}

@@ -1,0 +1,46 @@
+version: "2"
+
+run:
+  timeout: 5m
+  modules-download-mode: readonly
+
+linters:
+  enable:
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - misspell
+    - gocritic
+    #- revive
+
+  settings:
+    errcheck:
+      check-type-assertions: true
+      exclude-functions:
+        - (io.Closer).Close
+        - (*os.File).Close
+        - (net.Conn).Close
+        - (*sql.DB).Close
+        - (*sql.Tx).Close
+        - (*sql.Conn).Close
+        - (*sqs.Subscriber).Close
+        - (*sqs.Publisher).Close
+
+    gocritic:
+      enabled-tags:
+        - diagnostic
+        - experimental
+        - opinionated
+        - performance
+        - style
+
+    revive:
+      rules:
+        - name: exported
+          
+formatters:
+  enable:
+    - gofmt
+    - goimports

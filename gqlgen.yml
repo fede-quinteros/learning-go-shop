@@ -1,0 +1,102 @@
+schema:
+  - graph/schema/*.graphqls
+
+exec:
+  filename: graph/generated.go  # Main generated file with GraphQL execution code
+  package: graph               # Go package name for generated execution code
+
+model:
+  filename: graph/model/models_gen.go  # File for generated Go structs for GraphQL types
+  package: model                       # Go package name for generated models
+
+resolver:
+  layout: follow-schema                    # Options: single-file, follow-schema
+    # follow-schema: creates separate files per schema type (Query, Mutation, etc.)
+  # single-file: puts all resolvers in one file
+
+  dir: graph/resolver                     # Directory where resolver files are generated
+  package: resolver                       # Go package name for resolver files
+  filename_template: "{name}.resolvers.go" # Template for resolver filenames (e.g., schema.resolvers.go)
+
+autobind:
+  - "github.com/fede-quinteros/learning-go-shop/internal/dto"
+
+# This section declares type mapping between the GraphQL and go type systems
+#
+# The first line in each type will be used as defaults for resolver arguments and
+# modelgen, the others will be allowed when binding to fields. Configure them to
+# your liking
+models:
+  User:
+    model: github.com/fede-quinteros/learning-go-shop/internal/dto.UserResponse
+  AuthPayload:
+    model: github.com/fede-quinteros/learning-go-shop/internal/dto.AuthResponse
+  Product:
+    model: github.com/fede-quinteros/learning-go-shop/internal/dto.ProductResponse
+  Category:
+    model: github.com/fede-quinteros/learning-go-shop/internal/dto.CategoryResponse
+  Cart:
+    model: github.com/fede-quinteros/learning-go-shop/internal/dto.CartResponse
+  CartItem:
+    model: github.com/fede-quinteros/learning-go-shop/internal/dto.CartItemResponse
+  Order:
+    model: github.com/fede-quinteros/learning-go-shop/internal/dto.OrderResponse
+  OrderItem:
+    model: github.com/fede-quinteros/learning-go-shop/internal/dto.OrderItemResponse
+  ProductImage:
+    model: github.com/fede-quinteros/learning-go-shop/internal/dto.ProductImageResponse
+
+  RegisterInput:
+    model: github.com/fede-quinteros/learning-go-shop/internal/dto.RegisterRequest
+  LoginInput:
+    model: github.com/fede-quinteros/learning-go-shop/internal/dto.LoginRequest
+  RefreshTokenInput:
+    model: github.com/fede-quinteros/learning-go-shop/internal/dto.RefreshTokenRequest
+  UpdateProfileInput:
+    model: github.com/fede-quinteros/learning-go-shop/internal/dto.UpdateProfileRequest
+  CreateCategoryInput:
+    model: github.com/fede-quinteros/learning-go-shop/internal/dto.CreateCategoryRequest
+  UpdateCategoryInput:
+    model: github.com/fede-quinteros/learning-go-shop/internal/dto.UpdateCategoryRequest
+  UpdateCartItemInput:
+    model: github.com/fede-quinteros/learning-go-shop/internal/dto.UpdateCartItemRequest
+  CreateProductInput:
+    model: github.com/fede-quinteros/learning-go-shop/internal/dto.CreateProductRequest
+  UpdateProductInput:
+    model: github.com/fede-quinteros/learning-go-shop/internal/dto.UpdateProductRequest
+  AddToCartInput:
+    model: github.com/fede-quinteros/learning-go-shop/internal/dto.AddToCartRequest
+  
+  ID:
+    model: github.com/99designs/gqlgen/graphql.String
+  Uint:
+    model: github.com/99designs/gqlgen/graphql.Uint
+
+  # ID:
+  #   model:
+  #     - github.com/99designs/gqlgen/graphql.ID
+  #     - github.com/99designs/gqlgen/graphql.Int
+  #     - github.com/99designs/gqlgen/graphql.Int64
+  #     - github.com/99designs/gqlgen/graphql.Int32
+  # # gqlgen provides a default GraphQL UUID convenience wrapper for github.com/google/uuid 
+  # # but you can override this to provide your own GraphQL UUID implementation
+  # UUID:
+  #   model:
+  #     - github.com/99designs/gqlgen/graphql.UUID
+
+  # # The GraphQL spec explicitly states that the Int type is a signed 32-bit
+  # # integer. Using Go int or int64 to represent it can lead to unexpected
+  # # behavior, and some GraphQL tools like Apollo Router will fail when
+  # # communicating numbers that overflow 32-bits.
+  # #
+  # # You may choose to use the custom, built-in Int64 scalar to represent 64-bit
+  # # integers, or ignore the spec and bind Int to graphql.Int / graphql.Int64
+  # # (the default behavior of gqlgen). This is fine in simple use cases when you
+  # # do not need to worry about interoperability and only expect small numbers.
+  # Int:
+  #   model:
+  #     - github.com/99designs/gqlgen/graphql.Int32
+  # Int64:
+  #   model:
+  #     - github.com/99designs/gqlgen/graphql.Int
+  #     - github.com/99designs/gqlgen/graphql.Int64
