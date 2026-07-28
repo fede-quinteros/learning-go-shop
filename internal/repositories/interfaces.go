@@ -13,7 +13,7 @@ type UserRepositoryInterface interface {
 	CreateRefreshToken(token *models.RefreshToken) error
 	GetRefreshToken(token string) (*models.RefreshToken, error)
 	DeleteRefreshToken(token string) error
-	DeleteRefreshTokensByUserID(userID uint) error
+	DeleteRefreshTokensByID(id uint) error
 }
 
 type CartRepositoryInterface interface {
