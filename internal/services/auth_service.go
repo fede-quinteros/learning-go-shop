@@ -10,19 +10,24 @@ import (
 	"github.com/fede-quinteros/learning-go-shop/internal/events"
 	"github.com/fede-quinteros/learning-go-shop/internal/models"
 	"github.com/fede-quinteros/learning-go-shop/internal/notifications"
+	"github.com/fede-quinteros/learning-go-shop/internal/repositories"
 	"github.com/fede-quinteros/learning-go-shop/internal/utils"
-	"gorm.io/gorm"
 )
 
 type AuthService struct {
-	db             *gorm.DB
+	userRepo       repositories.UserRepositoryInterface
+	cartRepo       repositories.CartRepositoryInterface
 	cfg            *config.Config
 	eventPublisher events.Publisher
 }
 
-func NewAuthService(db *gorm.DB, cfg *config.Config, eventPublisher events.Publisher) *AuthService {
+func NewAuthService(userRepo repositories.UserRepositoryInterface,
+	cartRepo repositories.CartRepositoryInterface,
+	cfg *config.Config,
+	eventPublisher events.Publisher) *AuthService {
 	return &AuthService{
-		db:             db,
+		userRepo:       userRepo,
+		cartRepo:       cartRepo,
 		cfg:            cfg,
 		eventPublisher: eventPublisher,
 	}

@@ -16,6 +16,7 @@ import (
 	"github.com/fede-quinteros/learning-go-shop/internal/interfaces"
 	"github.com/fede-quinteros/learning-go-shop/internal/logger"
 	"github.com/fede-quinteros/learning-go-shop/internal/providers"
+	"github.com/fede-quinteros/learning-go-shop/internal/repositories"
 	"github.com/fede-quinteros/learning-go-shop/internal/server"
 	"github.com/fede-quinteros/learning-go-shop/internal/services"
 	"github.com/gin-gonic/gin"
@@ -70,7 +71,10 @@ func main() {
 
 	gin.SetMode(cfg.Server.GinMode)
 
-	authService := services.NewAuthService(db, cfg, eventPublisher)
+	userRepo := repositories.NewUserRepository(db)
+	cartRepo := repositories.NewCartRepository(db)
+
+	authService := services.NewAuthService(userRepo, cartRepo, cfg, eventPublisher)
 	userService := services.NewUserService(db)
 	productService := services.NewProductService(db)
 	cartService := services.NewCartService(db)
