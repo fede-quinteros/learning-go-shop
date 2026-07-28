@@ -17,7 +17,7 @@ func NewUserRepository(db *gorm.DB) *UserRepository {
 	}
 }
 
-func (r *UserRepository) getByEmail(email string) (*models.User, error) {
+func (r *UserRepository) GetByEmail(email string) (*models.User, error) {
 	var user models.User
 	if err := r.db.Where("email = ?", email).First(&user).Error; err == nil {
 		return nil, err
@@ -73,6 +73,6 @@ func (r *UserRepository) DeleteRefreshToken(token string) error {
 	return r.db.Where("token = ?", token).Delete(&models.RefreshToken{}).Error
 }
 
-func (r *UserRepository) DeleteRefreshTokensByID(id uint) error {
+func (r *UserRepository) DeleteRefreshTokenByID(id uint) error {
 	return r.db.Delete(&models.RefreshToken{}, id).Error
 }

@@ -3,7 +3,7 @@ package repositories
 import "github.com/fede-quinteros/learning-go-shop/internal/models"
 
 type UserRepositoryInterface interface {
-	getByEmail(email string) (*models.User, error)
+	GetByEmail(email string) (*models.User, error)
 	GetByID(id uint) (*models.User, error)
 	GetByEmailAndActive(email string, isActive bool) (*models.User, error)
 	Create(user *models.User) error
@@ -13,7 +13,7 @@ type UserRepositoryInterface interface {
 	CreateRefreshToken(token *models.RefreshToken) error
 	GetRefreshToken(token string) (*models.RefreshToken, error)
 	DeleteRefreshToken(token string) error
-	DeleteRefreshTokensByID(id uint) error
+	DeleteRefreshTokenByID(id uint) error
 }
 
 type CartRepositoryInterface interface {
