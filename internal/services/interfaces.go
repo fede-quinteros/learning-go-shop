@@ -30,6 +30,7 @@ type ProductServiceInterface interface {
 	UpdateProduct(id uint, req *dto.UpdateProductRequest) (*dto.ProductResponse, error)
 	DeleteProduct(id uint) error
 	AddProductImage(productID uint, url, altText string) error
+	SearchProducts(req *dto.SearchProductsRequest) ([]dto.ProductSearchResult, *utils.PaginationMeta, error)
 }
 
 type CartServiceInterface interface {
